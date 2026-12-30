@@ -39,13 +39,27 @@ th{color:#8b95a5;font-weight:600;position:sticky;top:0;background:#12161c}
 .n{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .chip.info{background:#12232b;color:#7fc8e0}
 .chip.inv{background:#2a1f0a;color:#e0b47f}
+.truth{display:inline-block;margin-top:10px;background:#12161c;border:1px solid #232a34;border-radius:8px;padding:6px 12px;font-size:13px;color:#c9d3e0}
+.sizer{background:#12161c;border:1px solid #232a34;border-radius:12px;padding:14px 16px}
+.controls{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.controls label{display:flex;flex-direction:column;font-size:12px;color:#8b95a5;gap:4px}
+.controls input,.controls select{background:#0b0d10;border:1px solid #2a3341;color:#e6e9ee;border-radius:8px;padding:8px 10px;font-size:14px;font-family:inherit;min-width:130px}
+.srow{display:flex;gap:10px;padding:6px 0;border-top:1px solid #1c222b;font-size:13px}
+.srow .k{color:#8b95a5;min-width:210px}
+.srow .v{flex:1}
+.ok{background:#0f2e1a;border:1px solid #1d5333;color:#7fe0a3;border-radius:8px;padding:8px 12px;font-size:13px;margin:6px 0 10px}
+.refuse{background:#2a1414;border:1px solid #5a1d1d;color:#f0b4b4;border-radius:8px;padding:10px 14px;font-size:13px;margin:6px 0 10px}
+.refuse ul{margin:6px 18px 0 0;padding:0}
+.histbox{border-top:1px solid #232a34;margin-top:14px;padding-top:10px;font-size:13px}
+.histbox b{display:block;margin-bottom:6px;color:#c9d3e0}
 .warn{background:#2a1414;border:1px solid #5a1d1d;color:#f0b4b4;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:13px;line-height:1.8}
 td.neg{color:#ff9b9b}
 .sum{display:flex;gap:18px;flex-wrap:wrap;background:#12161c;border:1px solid #232a34;border-radius:10px;padding:12px 16px;font-size:13px}
 .sum b{font-size:18px;display:block}
 @media(max-width:430px){.grid{grid-template-columns:1fr}.wrap{padding:14px 10px 40px}header h1{font-size:19px}.today .line{font-size:13px}}
 </style></head><body><div class="wrap">
-<header><h1>لوحة قرار الكريبتو</h1><p class="sub">كل رقم محسوب من السلسلة المخزنة · 2026-12-29 · لا توصيات ولا وعود</p></header>
+<header><h1>لوحة قرار الكريبتو</h1><p class="sub">كل رقم محسوب من السلسلة المخزنة · 2026-12-29 · لا توصيات ولا وعود</p>
+<div class="truth">الأداة تحدد حجم الصفقة ووقفها. الأداة لا تختار الصفقة.</div></header>
 <div class="headline">لا ميزة عائد مُقاسة على أي أفق. الميزة الوحيدة المقاسة هي تقليل أقصى هبوط، وثمنها عائد أقل.</div>
 <div class="today">
 <div class="line">BTC <span class="n">48,075</span> · متوسط 50 يوم <span class="n">54,549</span> · الترند هابط · المركز كاش · القرار لا دخول</div>
@@ -102,6 +116,87 @@ td.neg{color:#ff9b9b}
 <div class="row"><span class="k">القرار</span><span class="v">لا دخول — الترند اليومي هابط</span></div>
 </div>
 </div>
+<h2>حاسبة الصفقة <span class="muted">اختر الأصل، أدخل رأس المال ونسبة الخسارة المقبولة</span></h2>
+<div class="sizer">
+<div class="controls">
+<label>الأصل<select id="asset"><option value="BTCUSDT">BTC</option><option value="ETHUSDT">ETH</option><option value="SOLUSDT">SOL</option><option value="ZECUSDT">ZEC</option><option value="XRPUSDT">XRP</option><option value="BNBUSDT">BNB</option></select></label>
+<label>رأس المال (USDT)<input id="cap" type="number" min="0" step="100" value="10000"></label>
+<label>نسبة الخسارة المقبولة %<input id="risk" type="number" min="0" step="0.25" value="1"></label>
+</div>
+<div id="out"></div>
+<div id="hist"></div>
+</div>
+<script id="sizerdata" type="application/json">{"BTCUSDT":{"name":"BTC","base":"BTC","quote":"USDT","price":48074.98,"atr":2226.2564285714284,"atr_pct":0.04630800529862786,"ma50":54548.92820000009,"lo20":42507,"minQty":0.00001,"step":0.00001,"tick":0.01,"minNotional":5,"hist":{"date":"2026-09-08","entry":78455.8,"atr":2275.7471428571444,"ma50":69994.69660000008,"stop":73904.30571428571,"inval":69994.69660000008,"exit_date":"2026-10-22","exit":81416.09,"days":44,"hit_stop":false,"hit_date":null}},"ETHUSDT":{"name":"ETH","base":"ETH","quote":"USDT","price":1537.75,"atr":85.22357142857143,"atr_pct":0.0554209536196205,"ma50":1615.1892000000037,"lo20":1304.55,"minQty":0.0001,"step":0.0001,"tick":0.01,"minNotional":5,"hist":{"date":"2026-09-08","entry":2485.06,"atr":90.24071428571435,"ma50":2128.055400000003,"stop":2304.578571428571,"inval":2128.055400000003,"exit_date":"2026-10-08","exit":2474.8,"days":30,"hit_stop":false,"hit_date":null}},"SOLUSDT":{"name":"SOL","base":"SOL","quote":"USDT","price":59.35,"atr":3.0964285714285715,"atr_pct":0.052172343242267424,"ma50":65.57859999999978,"lo20":52.97,"minQty":0.001,"step":0.001,"tick":0.01,"minNotional":5,"hist":{"date":"2026-09-26","entry":121.41,"atr":5.63642857142857,"ma50":97.73899999999989,"stop":110.13714285714286,"inval":97.73899999999989,"exit_date":"2026-10-12","exit":105.76,"days":16,"hit_stop":true,"hit_date":"2026-10-08"}},"ZECUSDT":{"name":"ZEC","base":"ZEC","quote":"USDT","price":865.8,"atr":76.19500000000001,"atr_pct":0.08800531300531302,"ma50":792.5271999999993,"lo20":588.3,"minQty":0.001,"step":0.001,"tick":0.1,"minNotional":5,"hist":{"date":"2026-11-06","entry":1323.01,"atr":112.59285714285716,"ma50":1316.8102000000001,"stop":1097.8242857142857,"inval":1316.8102000000001,"exit_date":"2026-11-07","exit":1261.51,"days":1,"hit_stop":false,"hit_date":null}},"XRPUSDT":{"name":"XRP","base":"XRP","quote":"USDT","price":0.7503,"atr":0.03729999999999999,"atr_pct":0.04971344795415167,"ma50":0.861406000000005,"lo20":0.7152,"minQty":0.1,"step":0.1,"tick":0.0001,"minNotional":5,"hist":{"date":"2026-10-01","entry":1.4939,"atr":0.09179999999999998,"ma50":1.3674980000000037,"stop":1.3103,"inval":1.3674980000000037,"exit_date":"2026-10-07","exit":1.4215,"days":6,"hit_stop":false,"hit_date":null}},"BNBUSDT":{"name":"BNB","base":"BNB","quote":"USDT","price":457,"atr":16.928571428571416,"atr_pct":0.03704282588308844,"ma50":511.5273999999987,"lo20":416.11,"minQty":0.001,"step":0.001,"tick":0.1,"minNotional":5,"hist":{"date":"2026-10-28","entry":759.85,"atr":18.16571428571428,"ma50":750.1355999999984,"stop":723.5185714285715,"inval":750.1355999999984,"exit_date":"2026-10-29","exit":698.46,"days":1,"hit_stop":true,"hit_date":"2026-10-29"}}}</script>
+<script>
+(function(){
+  var D=JSON.parse(document.getElementById('sizerdata').textContent);
+  var el=function(id){return document.getElementById(id)};
+  var q=new URLSearchParams(location.search);
+  if(q.get('asset')&&D[q.get('asset')])el('asset').value=q.get('asset');
+  if(q.get('cap'))el('cap').value=q.get('cap');
+  if(q.get('risk'))el('risk').value=q.get('risk');
+  var n=function(x,d){return Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
+  var W=function(t){return '<span class="n">'+t+'</span>'};
+  function row(k,v,cls){return '<div class="srow"><span class="k">'+k+'</span><span class="v '+(cls||'')+'">'+v+'</span></div>'}
+  function render(){
+    var sym=el('asset').value,a=D[sym];
+    var cap=Number(el('cap').value)||0, riskPct=(Number(el('risk').value)||0)/100;
+    var riskAmt=cap*riskPct, stopDist=2*a.atr, stopPct=stopDist/a.price;
+    var rawQty=stopDist>0?riskAmt/stopDist:0;
+    var qty=Math.floor(rawQty/a.step)*a.step;
+    var notional=qty*a.price, capNotional=cap*0.25;
+    var stop=a.price-stopDist, fee=0.001, feeBnb=0.00075;
+    var reasons=[];
+    if(!(cap>0)||!(riskPct>0))reasons.push('أدخل رأس مال ونسبة مخاطرة أكبر من صفر.');
+    if(notional>capNotional)reasons.push('الحجم المطلوب '+W(n(notional/cap*100,1))+'% من رأس المال، والحد الأقصى المسموح 25%.');
+    if(qty<a.minQty)reasons.push('الكمية '+W(qty)+' '+a.base+' أقل من الحد الأدنى في بينانس '+W(a.minQty)+'.');
+    if(notional<a.minNotional)reasons.push('قيمة الصفقة '+W(n(notional,2))+' USDT أقل من الحد الأدنى '+W(a.minNotional)+' USDT.');
+    var out='';
+    if(reasons.length){
+      out+='<div class="refuse"><b>غير قابلة للتنفيذ بهذه المدخلات.</b><ul>'+reasons.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul>';
+      out+='<div class="note">المسافة إلى الوقف '+W(n(stopPct*100,1))+'% (2 × ATR). الحجم المطلوب لخسارة '+W(n(riskAmt,0))+' USDT عند هذا الوقف هو '+W(n(rawQty,4))+' '+a.base+' بقيمة '+W(n(rawQty*a.price,0))+' USDT. الأداة لا تصغّر الحجم تلقائياً: تخبرك أن الصفقة غير قابلة للتنفيذ وتتوقف.</div></div>';
+    } else {
+      var cost=fee*notional*2, costBnb=feeBnb*notional*2;
+      out+='<div class="ok"><b>قابلة للتنفيذ.</b></div>';
+      out+=row('الدخول',W(n(a.price,a.price<10?4:2))+' USDT');
+      out+=row('الوقف',W(n(stop,a.price<10?4:2))+' USDT · المسافة '+W(n(stopPct*100,1))+'%');
+      out+=row('مستوى الإبطال (أدنى 20 يوم)',W(n(a.lo20,a.price<10?4:2))+' USDT · '+W(n((a.lo20/a.price-1)*100,1))+'% من السعر');
+      out+=row('الترند اليومي',(a.price>a.ma50?'صاعد':'هابط')+' · متوسط 50 يوم '+W(n(a.ma50,a.price<10?4:2))+(a.price>a.ma50?' (السعر فوقه)':' (السعر تحته، والمستوى المطلوب استعادته)'));
+      if(a.price<=a.ma50)out+='<div class="refuse" style="margin-top:8px">الترند اليومي هابط: أي شراء الآن عكس الترند. الأداة تحدد الحجم والوقف، لكنها لا تدّعي أن هذه صفقة جيدة.</div>';
+      if((a.price-a.lo20)<(a.price-stop))out+='<div class="note">الإبطال أقرب من الوقف: أدنى 20 يوم عند '+W(n((a.lo20/a.price-1)*100,1))+'% والوقف عند '+W(n(-stopPct*100,1))+'%. عملياً الإبطال أسرع من الوقف.</div>';
+      out+=row('الحجم',W(n(qty,a.step<0.001?5:3))+' '+a.base+' · بقيمة '+W(n(notional,0))+' USDT');
+      out+=row('نسبة من رأس المال',W(n(notional/cap*100,1))+'%');
+      out+=row('الخسارة لو ضرب الوقف',W(n(qty*(a.price-stop),0))+' USDT · '+W(n(riskPct*100,1))+'% من رأس المال');
+      out+=row('التكلفة ذهاب وعودة',W(n(cost,2))+' USDT بعمولة 0.1% · '+W(n(costBnb,2))+' مع خصم BNB (0.075%)');
+      out+=row('إجمالي الخسارة لو ضرب الوقف مع التكلفة',W(n(qty*(a.price-stop)+costBnb,0))+' USDT');
+    }
+    el('out').innerHTML=out;
+    var h=a.hist, hist='';
+    if(!h){hist='<div class="histbox"><b>الصفقة التاريخية</b><p class="note">لا توجد صفقة مكتملة لهذا الأصل في السجل.</p></div>';}
+    else{
+      var hq=Math.floor((cap*riskPct)/(2*h.atr)/a.step)*a.step, hn=hq*h.entry;
+      var gross=h.exit/h.entry-1, net=gross-2*feeBnb, pnl=hn*net;
+      var sizeRefused=reasons.length>0;
+      hist='<div class="histbox"><b>نفس الحساب على صفقة حقيقية: '+h.date+'</b>'+
+        row('الدخول',W(n(h.entry,h.entry<10?4:2))+' USDT')+
+        row('الوقف وقتها (2 × ATR)',W(n(h.stop,h.stop<10?4:2))+' USDT')+
+        row('الترند وقت الدخول',(h.entry>h.ma50?'صاعد':'هابط')+' · متوسط 50 يوم '+W(n(h.ma50,h.ma50<10?4:2)))+
+        (sizeRefused?'':row('الحجم بنفس رأس المال والمخاطرة',W(n(hq,a.step<0.001?5:3))+' '+a.base+' · '+W(n(hn,0))+' USDT'))+
+        row('الخروج',W(n(h.exit,h.exit<10?4:2))+' USDT في '+h.exit_date+' بعد '+W(h.days)+' يوم')+
+        row('النتيجة قبل العمولة',W(n(gross*100,1))+'%')+
+        row('النتيجة بعد العمولة',W(n(net*100,1))+'%'+(sizeRefused?'':' · '+W(n(pnl,0))+' USDT'))+
+        row('هل ضرب الوقف؟',h.hit_stop?('نعم، في '+h.hit_date):'لا، خرجنا بإشارة الخروج')+
+        (sizeRefused?'<p class="note">الحجم غير معروض: نفس نسبة المخاطرة التي رفضتها الأداة فوق كانت سترفض هذه الصفقة أيضاً. النتيجة معروضة بالنسبة المئوية فقط.</p>':'')+
+        '<p class="note">نفس القواعد: دخول عند تقاطع السعر فوق متوسط 50 يوم بلا اعتراض من المشكك، وقف 2 × ATR، خروج عند إشارة الخروج.</p></div>';
+    }
+    el('hist').innerHTML=hist;
+  }
+  el('asset').addEventListener('change',render);
+  el('cap').addEventListener('input',render);
+  el('risk').addEventListener('input',render);
+  render();
+})();
+</script>
 <h2>سجل القرارات <span class="muted">قرارات الأداة نفسها، مش باكتست</span></h2>
 <div class="warn"><b>قرارات الأداة لم تتفوق على الاحتفاظ.</b> بعد كل «لا دخول» صعد السعر <span class="n">7.27%</span> خلال 30 يوماً (خط الأساس <span class="n">7.85%</span>)، ونزل في الأسبوع التالي <span class="n">50%</span> من المرات فقط. يعني الخروج كان بيتجنب القليل جداً ويفوّت الصعود: اتباع الأداة حوّل <span class="n">1022%</span> على BTC إلى <span class="n">351%</span>، و<span class="n">1699%</span> على SOL إلى <span class="n">20%</span>.</div>
 <div class="sum"><div><b>3,024</b>يوم داخل</div><div><b>15,496</b>يوم خارج</div><div><b><span class="n">16%</span></b>نسبة الوقت داخل السوق</div><div><b>2017-08-17 → 2026-12-29</b>المُعاد بناؤه</div></div>
