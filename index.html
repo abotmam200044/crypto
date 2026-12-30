@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crypto — تحليل بأرقام مقاسة</title>
+<style>
+:root{--bg:#0b1017;--card:#111823;--line:#1b2534;--txt:#e8eef7;--mut:#8b9bb0;--mut2:#6b7c93;--up:#22c55e;--dn:#ef4444;--warn:#f59e0b;--blue:#3b82f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+h1{font-size:20px;margin:0}
+.sub{color:var(--mut2);font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.note{color:var(--mut2);font-size:12px;line-height:1.9}
+.row{display:grid;grid-template-columns:1.2fr .8fr .8fr .8fr 1.6fr;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.hd{color:var(--mut2);font-size:12px;font-weight:700}
+.t{font-weight:800}
+.sym{color:var(--mut2);font-size:11px}
+.up{color:var(--up)}.dn{color:var(--dn)}.flat{color:var(--mut)}
+.num{font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid var(--line)}
+.empty{padding:26px;text-align:center;color:var(--mut2)}
+@media(max-width:640px){.row{grid-template-columns:1fr 1fr;gap:6px}.hd{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Crypto</h1><div class="sub" id="stamp">بنجيب الأرقام…</div></div>
+  <div class="sub" id="mkt"></div>
+</header>
+<div class="card" id="board"><div class="empty">لسه مفيش إشارات محسوبة. الصفحة دي بتقرا ملف الأرقام اللي بيتولد كل جلسة.</div></div>
+<div class="card" style="margin-top:14px">
+  <b>إيه اللي بتشوفه</b>
+  <div class="note" id="ev">كل رقم هنا محسوب على تاريخ بينانس، بعد التكلفة، ومقارن بالسوق. اللي مش بيعدي الاختبار بيتشال ومش بيتعرض. مفيش توصية شراء أو بيع، ومفيش ضمان.</div>
+</div>
+</div>
+<script>
+const AR = (n, d) => (n === null || n === undefined || !isFinite(n)) ? '—' : Number(n).toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+fetch('signals.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(render).catch(()=>{
+  document.getElementById('stamp').textContent = 'مفيش ملف أرقام لحد الآن';
+});
+function render(d){
+  const at = d.at ? new Date(d.at) : null;
+  document.getElementById('stamp').textContent = (d.universe?d.universe+' عملة في الكون · ':'') + (at?('آخر حساب '+at.toLocaleString('en-GB')):'');
+  const rows = (d.signals||[]).slice(0,40);
+  if(!rows.length) return;
+  const dirTxt = {up:'متوقع يطلع', dn:'متوقع ينزل', flat:'مفيش اتجاه'};
+  const body = rows.map(s=>`<div class="row">
+    <div><div class="t">${esc(s.t)}</div><div class="sym">${esc(s.hz||'')}</div></div>
+    <div class="num ${s.dir==='up'?'up':s.dir==='dn'?'dn':'flat'}">${dirTxt[s.dir]||esc(s.dir)}</div>
+    <div class="num">${AR(s.score,0)}<span class="sym">/100</span></div>
+    <div class="num">${AR(s.p, s.p<1?4:2)}</div>
+    <div class="note">${esc(s.why||'')}</div>
+  </div>`).join('');
+  document.getElementById('board').innerHTML = `<div class="row hd"><div>العملة</div><div>الاتجاه</div><div>الدرجة</div><div>السعر</div><div>ليه</div></div>${body}`;
+  if(d.evidence) document.getElementById('ev').textContent = d.evidence;
+}
+</script>
+</body>
+</html>
