@@ -56,6 +56,14 @@ th{color:#8b95a5;font-weight:600;position:sticky;top:0;background:#12161c}
 td.neg{color:#ff9b9b}
 .sum{display:flex;gap:18px;flex-wrap:wrap;background:#12161c;border:1px solid #232a34;border-radius:10px;padding:12px 16px;font-size:13px}
 .sum b{font-size:18px;display:block}
+.vcards{display:none}
+.vc{border:1px solid #232a35;border-radius:8px;padding:8px 10px;margin-bottom:6px}
+.vc.win{border-color:#1d5333;background:#0d1b13}
+.vch{font-size:12px;color:#cfd6e2;margin-bottom:5px}
+.vcn{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:#8b95a5}
+.vcn b{color:#e8edf5;font-variant-numeric:tabular-nums}
+.vcs{font-size:11px;color:#6d7686;margin-top:4px}
+@media(max-width:700px){.vtabwrap{display:none}.vcards{display:block}}
 @media(max-width:430px){.grid{grid-template-columns:1fr}.wrap{padding:14px 10px 40px}header h1{font-size:19px}.today .line{font-size:13px}}
 </style></head><body><div class="wrap">
 <header><h1>لوحة قرار الكريبتو</h1><p class="sub">كل رقم محسوب من السلسلة المخزنة · 2026-12-29 · لا توصيات ولا وعود</p>
@@ -197,6 +205,17 @@ td.neg{color:#ff9b9b}
   render();
 })();
 </script>
+<h2>أي نسخة من القاعدة تبقى في السوق؟ <span class="muted">2020-08-11 إلى 2026-12-29 · ستة أصول متساوية · عمولة 0.1% للجهة</span></h2>
+<div class="sizer">
+<div class="tw vtabwrap"><table><thead><tr><th>النسخة</th><th>الإجمالي</th><th>سنوي</th><th>أقصى هبوط</th><th>سنوي ÷ هبوط</th><th>وقت في السوق</th><th>صفقات</th></tr></thead><tbody>
+<tr><td>المنشورة كما هي (ترند + فيتو المشكك)</td><td><span class="n">90%</span></td><td><span class="n">10.6%</span></td><td><span class="n">-22%</span></td><td><b><span class="n">0.48</span></b></td><td><span class="n">18%</span></td><td>670</td></tr><tr><td>فوق متوسط 50 يوم فقط، بلا فيتو</td><td><span class="n">3829%</span></td><td><span class="n">77.7%</span></td><td><span class="n">-47%</span></td><td><b><span class="n">1.67</span></b></td><td><span class="n">49%</span></td><td>834</td></tr><tr><td>الوقف وحده يقرر الخروج</td><td><span class="n">259%</span></td><td><span class="n">22.1%</span></td><td><span class="n">-40%</span></td><td><b><span class="n">0.55</span></b></td><td><span class="n">16%</span></td><td>214</td></tr><tr><td>نصف مركز عند الخروج</td><td><span class="n">803%</span></td><td><span class="n">41.1%</span></td><td><span class="n">-53%</span></td><td><b><span class="n">0.78</span></b></td><td><span class="n">59%</span></td><td>670</td></tr><tr><td>الاحتفاظ (مرجع)</td><td><span class="n">2068%</span></td><td><span class="n">61.9%</span></td><td><span class="n">-78%</span></td><td><b><span class="n">0.79</span></b></td><td><span class="n">100%</span></td><td>0</td></tr>
+</tbody></table></div>
+<div class="vcards">
+<div class="vc"><div class="vch">المنشورة كما هي</div><div class="vcn"><span>سنوي <b><span class="n">10.6%</span></b></span><span>هبوط <b><span class="n">-22%</span></b></span><span>سنوي ÷ هبوط <b><span class="n">0.48</span></b></span></div><div class="vcs"><span class="n">90%</span> إجمالي · <span class="n">18%</span> وقت في السوق · 670 صفقة</div></div><div class="vc win"><div class="vch">فوق متوسط 50 يوم، بلا فيتو</div><div class="vcn"><span>سنوي <b><span class="n">77.7%</span></b></span><span>هبوط <b><span class="n">-47%</span></b></span><span>سنوي ÷ هبوط <b><span class="n">1.67</span></b></span></div><div class="vcs"><span class="n">3829%</span> إجمالي · <span class="n">49%</span> وقت في السوق · 834 صفقة</div></div><div class="vc"><div class="vch">الوقف وحده</div><div class="vcn"><span>سنوي <b><span class="n">22.1%</span></b></span><span>هبوط <b><span class="n">-40%</span></b></span><span>سنوي ÷ هبوط <b><span class="n">0.55</span></b></span></div><div class="vcs"><span class="n">259%</span> إجمالي · <span class="n">16%</span> وقت في السوق · 214 صفقة</div></div><div class="vc"><div class="vch">نصف مركز</div><div class="vcn"><span>سنوي <b><span class="n">41.1%</span></b></span><span>هبوط <b><span class="n">-53%</span></b></span><span>سنوي ÷ هبوط <b><span class="n">0.78</span></b></span></div><div class="vcs"><span class="n">803%</span> إجمالي · <span class="n">59%</span> وقت في السوق · 670 صفقة</div></div><div class="vc"><div class="vch">الاحتفاظ (مرجع)</div><div class="vcn"><span>سنوي <b><span class="n">61.9%</span></b></span><span>هبوط <b><span class="n">-78%</span></b></span><span>سنوي ÷ هبوط <b><span class="n">0.79</span></b></span></div><div class="vcs"><span class="n">2068%</span> إجمالي · <span class="n">100%</span> وقت في السوق · 0 صفقة</div></div>
+</div>
+<div class="ok"><b>الفائز على العائد لكل وحدة هبوط: v2.</b> 1.67 مقابل 0.48 للنسخة المنشورة — أي <span class="n">3.5</span> أضعاف — و0.79 للاحتفاظ — <span class="n">2.1</span> أضعاف. ويصمد عند عمولة 0.4% للجهة (1.26). السبب: فيتو المشكك كان يحسّن متوسط الصفقة لكنه يترك 82% من الوقت كاش، والكاش في أصل يصعد بهذا الشكل يدمّر التركيب. الأداة المنشورة كانت تختار الصفقات أحسن وتكسب أقل.</div>
+<p class="note">هذه النافذة (2020-2026) فيها سوق صاعد عنيف وانهيار عنيف، وهي أفضل نافذة ممكنة لقاعدة تتبع الترند، والأصول الستة كلها نجت حتى اليوم. الرقم ليس اختباراً خارج العينة ولا وعداً: هو ما كانت القاعدة ستفعله على هذه الأصول في هذه السنوات. على BTC وحده في 2023-2026 كان الاحتفاظ أفضل في العائد المطلق، والفرق هنا يصنعه SOL وBNB حيث تجنّب الخروج انهيارات 90%.</p>
+</div>
 <h2>سجل القرارات <span class="muted">قرارات الأداة نفسها، مش باكتست</span></h2>
 <div class="warn"><b>قرارات الأداة لم تتفوق على الاحتفاظ.</b> بعد كل «لا دخول» صعد السعر <span class="n">7.27%</span> خلال 30 يوماً (خط الأساس <span class="n">7.85%</span>)، ونزل في الأسبوع التالي <span class="n">50%</span> من المرات فقط. يعني الخروج كان بيتجنب القليل جداً ويفوّت الصعود: اتباع الأداة حوّل <span class="n">1022%</span> على BTC إلى <span class="n">351%</span>، و<span class="n">1699%</span> على SOL إلى <span class="n">20%</span>.</div>
 <div class="sum"><div><b>3,024</b>يوم داخل</div><div><b>15,496</b>يوم خارج</div><div><b><span class="n">16%</span></b>نسبة الوقت داخل السوق</div><div><b>2017-08-17 → 2026-12-29</b>المُعاد بناؤه</div></div>
