@@ -1,65 +1,151 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Crypto — تحليل بأرقام مقاسة</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة قرار الكريبتو</title>
 <style>
-:root{--bg:#0b1017;--card:#111823;--line:#1b2534;--txt:#e8eef7;--mut:#8b9bb0;--mut2:#6b7c93;--up:#22c55e;--dn:#ef4444;--warn:#f59e0b;--blue:#3b82f6}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.7}
-.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 60px}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
-h1{font-size:20px;margin:0}
-.sub{color:var(--mut2);font-size:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.note{color:var(--mut2);font-size:12px;line-height:1.9}
-.row{display:grid;grid-template-columns:1.2fr .8fr .8fr .8fr 1.6fr;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
-.hd{color:var(--mut2);font-size:12px;font-weight:700}
-.t{font-weight:800}
-.sym{color:var(--mut2);font-size:11px}
-.up{color:var(--up)}.dn{color:var(--dn)}.flat{color:var(--mut)}
-.num{font-variant-numeric:tabular-nums}
-.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid var(--line)}
-.empty{padding:26px;text-align:center;color:var(--mut2)}
-@media(max-width:640px){.row{grid-template-columns:1fr 1fr;gap:6px}.hd{display:none}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-  <div><h1>Crypto</h1><div class="sub" id="stamp">بنجيب الأرقام…</div></div>
-  <div class="sub" id="mkt"></div>
-</header>
-<div class="card" id="board"><div class="empty">لسه مفيش إشارات محسوبة. الصفحة دي بتقرا ملف الأرقام اللي بيتولد كل جلسة.</div></div>
-<div class="card" style="margin-top:14px">
-  <b>إيه اللي بتشوفه</b>
-  <div class="note" id="ev">كل رقم هنا محسوب على تاريخ بينانس، بعد التكلفة، ومقارن بالسوق. اللي مش بيعدي الاختبار بيتشال ومش بيتعرض. مفيش توصية شراء أو بيع، ومفيش ضمان.</div>
+body{margin:0;background:#0b0d10;color:#e6e9ee;font-family:"Segoe UI","Noto Sans Arabic",Tahoma,system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
+header h1{font-size:22px;margin:0 0 4px}
+.sub{color:#8b95a5;font-size:13px;margin:0}
+.headline{margin:16px 0;padding:12px 14px;border-radius:10px;background:#1a1206;border:1px solid #4a3208;color:#f0c674;font-size:14px}
+.today{background:#12161c;border:1px solid #232a34;border-radius:12px;padding:14px 16px;margin:0 0 8px}
+.today .line{font-size:15px;font-weight:600;letter-spacing:.2px}
+.today .reasons{color:#9aa5b4;font-size:13px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;margin-top:18px}
+.card{background:#12161c;border:1px solid #232a34;border-radius:12px;padding:14px 16px}
+.card h3{margin:0;font-size:17px;display:flex;align-items:center;gap:8px}
+.card .px{color:#8b95a5;font-size:13px;font-weight:400;margin-inline-start:auto}
+.row{display:flex;gap:8px;padding:7px 0;border-top:1px solid #1c222b;font-size:13px}
+.row:first-of-type{border-top:0}
+.row .k{color:#8b95a5;min-width:64px}
+.row .v{flex:1}
+.badge{font-size:11px;padding:2px 9px;border-radius:999px;font-weight:700}
+.badge.no{background:#3a1414;color:#ff8b8b;border:1px solid #5a1d1d}
+.badge.go{background:#0f2e1a;color:#7fe0a3;border:1px solid #1d5333}
+h2{font-size:18px;margin:28px 0 6px}
+.muted{color:#7c8697;font-weight:400;font-size:13px}
+details{background:#12161c;border:1px solid #232a34;border-radius:10px;margin:10px 0;padding:0 14px}
+summary{cursor:pointer;padding:12px 0;font-size:14px}
+.note{color:#8b95a5;font-size:12px;margin:0 0 8px}
+.tw{overflow-x:auto;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid #1c222b;white-space:nowrap}
+th{color:#8b95a5;font-weight:600;position:sticky;top:0;background:#12161c}
+.chip{font-size:11px;padding:1px 7px;border-radius:6px}
+.chip.ok{background:#0f2e1a;color:#7fe0a3}
+.chip.bad{background:#2a1414;color:#e08b8b}
+.chip.na{background:#1c1f26;color:#8b95a5}
+.chip.base{background:#1b2430;color:#8bb6e0}
+.chip.info{background:#12232b;color:#7fc8e0}
+.chip.inv{background:#2a1f0a;color:#e0b47f}
+.sum{display:flex;gap:18px;flex-wrap:wrap;background:#12161c;border:1px solid #232a34;border-radius:10px;padding:12px 16px;font-size:13px}
+.sum b{font-size:18px;display:block}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.wrap{padding:14px 10px 40px}header h1{font-size:19px}.today .line{font-size:13px}}
+</style></head><body><div class="wrap">
+<header><h1>لوحة قرار الكريبتو</h1><p class="sub">كل رقم محسوب من السلسلة المخزنة · 2026-12-29 · لا توصيات ولا وعود</p></header>
+<div class="headline">لا ميزة عائد مُقاسة على أي أفق. الميزة الوحيدة المقاسة هي تقليل أقصى هبوط، وثمنها عائد أقل.</div>
+<div class="today">
+<div class="line">BTC 48,075 · متوسط 50 يوم 54,549 · الترند هابط · المركز كاش · القرار لا دخول</div>
+<div class="reasons"> الترند اليومي هابط; الفريم الأسبوعي هابط; السعر تحت متوسط 200 يوم; التقلب في أعلى 20% من السنة; السعر أكثر من 30% تحت أعلى قمة سنوية.</div>
+</div>
+<div class="grid">
+<div class="card">
+<h3>BTC <span class="badge no">لا دخول</span><span class="px">48,075</span></h3>
+<div class="row"><span class="k">السوق</span><span class="v">0 من 3 فريمات صاعدة · تقلب 57% (المرتبة 89%) · السعر في 11% من مدى السنة</span></div>
+<div class="row"><span class="k">الزخم</span><span class="v">المرتبة 25 من 150 · 7 أيام 0.1% · 30 يوم -19.9% · الحجم 0.77× المتوسط</span></div>
+<div class="row"><span class="k">التوقع</span><span class="v">صعود 26% إلى 54,172 · هبوط 28% إلى 41,980 · عرضي 46% · من 470 حالة مشابهة</span></div>
+<div class="row"><span class="k">المخاطرة</span><span class="v">وقف 43,622 (9.3%) · حجم 11% من رأس المال · خسارة الوقف 1.0%</span></div>
+<div class="row"><span class="k">المشكك</span><span class="v">4 اعتراض · تاريخياً رفض 70% من 89 صفقة · المرفوضة 7.8% مقابل 15.7% (t -0.49)</span></div>
+<div class="row"><span class="k">القرار</span><span class="v">لا دخول — الترند اليومي هابط</span></div>
+</div><div class="card">
+<h3>ETH <span class="badge no">لا دخول</span><span class="px">1,538</span></h3>
+<div class="row"><span class="k">السوق</span><span class="v">1 من 3 فريمات صاعدة · تقلب 56% (المرتبة 62%) · السعر في 14% من مدى السنة</span></div>
+<div class="row"><span class="k">الزخم</span><span class="v">المرتبة 26 من 150 · 7 أيام -0.6% · 30 يوم -7.2% · الحجم 0.75× المتوسط</span></div>
+<div class="row"><span class="k">التوقع</span><span class="v">صعود 32% إلى 1,892 · هبوط 40% إلى 1,282 · عرضي 28% · من 460 حالة مشابهة</span></div>
+<div class="row"><span class="k">المخاطرة</span><span class="v">وقف 1,367 (11.1%) · حجم 9% من رأس المال · خسارة الوقف 1.0%</span></div>
+<div class="row"><span class="k">المشكك</span><span class="v">3 اعتراض · تاريخياً رفض 68% من 87 صفقة · المرفوضة 7.4% مقابل 11.8% (t -0.39)</span></div>
+<div class="row"><span class="k">القرار</span><span class="v">لا دخول — الترند اليومي هابط</span></div>
+</div><div class="card">
+<h3>SOL <span class="badge no">لا دخول</span><span class="px">59.35</span></h3>
+<div class="row"><span class="k">السوق</span><span class="v">0 من 3 فريمات صاعدة · تقلب 53% (المرتبة 45%) · السعر في 8% من مدى السنة</span></div>
+<div class="row"><span class="k">الزخم</span><span class="v">المرتبة 38 من 150 · 7 أيام -1.8% · 30 يوم -16.9% · الحجم 0.52× المتوسط</span></div>
+<div class="row"><span class="k">التوقع</span><span class="v">صعود 45% إلى 71.37 · هبوط 36% إلى 51.69 · عرضي 19% · من 283 حالة مشابهة</span></div>
+<div class="row"><span class="k">المخاطرة</span><span class="v">وقف 53.16 (10.4%) · حجم 10% من رأس المال · خسارة الوقف 1.0%</span></div>
+<div class="row"><span class="k">المشكك</span><span class="v">3 اعتراض · تاريخياً رفض 87% من 63 صفقة · المرفوضة 40.6% مقابل 2.6% (t 1.26)</span></div>
+<div class="row"><span class="k">القرار</span><span class="v">لا دخول — الترند اليومي هابط</span></div>
+</div><div class="card">
+<h3>ZEC <span class="badge no">لا دخول</span><span class="px">865.80</span></h3>
+<div class="row"><span class="k">السوق</span><span class="v">2 من 3 فريمات صاعدة · تقلب 152% (المرتبة 79%) · السعر في 41% من مدى السنة</span></div>
+<div class="row"><span class="k">الزخم</span><span class="v">المرتبة 31 من 150 · 7 أيام 10.7% · 30 يوم 15.2% · الحجم 1.20× المتوسط</span></div>
+<div class="row"><span class="k">التوقع</span><span class="v">صعود 40% إلى 1,201 · هبوط 47% إلى 703.86 · عرضي 13% · من 430 حالة مشابهة</span></div>
+<div class="row"><span class="k">المخاطرة</span><span class="v">وقف 713.41 (17.6%) · حجم 6% من رأس المال · خسارة الوقف 1.0%</span></div>
+<div class="row"><span class="k">المشكك</span><span class="v">2 اعتراض · تاريخياً رفض 89% من 83 صفقة · المرفوضة 16.0% مقابل 10.4% (t 0.29)</span></div>
+<div class="row"><span class="k">القرار</span><span class="v">لا دخول — اعتراض من المشكك</span></div>
+</div><div class="card">
+<h3>XRP <span class="badge no">لا دخول</span><span class="px">0.7503</span></h3>
+<div class="row"><span class="k">السوق</span><span class="v">0 من 3 فريمات صاعدة · تقلب 50% (المرتبة 51%) · السعر في 2% من مدى السنة</span></div>
+<div class="row"><span class="k">الزخم</span><span class="v">المرتبة 41 من 150 · 7 أيام -3.7% · 30 يوم -20.1% · الحجم 0.83× المتوسط</span></div>
+<div class="row"><span class="k">التوقع</span><span class="v">صعود 25% إلى 0.8763 · هبوط 45% إلى 0.6664 · عرضي 30% · من 355 حالة مشابهة</span></div>
+<div class="row"><span class="k">المخاطرة</span><span class="v">وقف 0.6757 (9.9%) · حجم 10% من رأس المال · خسارة الوقف 1.0%</span></div>
+<div class="row"><span class="k">المشكك</span><span class="v">3 اعتراض · تاريخياً رفض 76% من 109 صفقة · المرفوضة 4.7% مقابل 1.2% (t 0.56)</span></div>
+<div class="row"><span class="k">القرار</span><span class="v">لا دخول — الترند اليومي هابط</span></div>
+</div><div class="card">
+<h3>BNB <span class="badge no">لا دخول</span><span class="px">457.00</span></h3>
+<div class="row"><span class="k">السوق</span><span class="v">0 من 3 فريمات صاعدة · تقلب 37% (المرتبة 51%) · السعر في 9% من مدى السنة</span></div>
+<div class="row"><span class="k">الزخم</span><span class="v">المرتبة 24 من 150 · 7 أيام -0.9% · 30 يوم -17.7% · الحجم 0.62× المتوسط</span></div>
+<div class="row"><span class="k">التوقع</span><span class="v">صعود 28% إلى 512.63 · هبوط 25% إلى 398.18 · عرضي 47% · من 294 حالة مشابهة</span></div>
+<div class="row"><span class="k">المخاطرة</span><span class="v">وقف 423.14 (7.4%) · حجم 13% من رأس المال · خسارة الوقف 1.0%</span></div>
+<div class="row"><span class="k">المشكك</span><span class="v">3 اعتراض · تاريخياً رفض 69% من 107 صفقة · المرفوضة 5.9% مقابل 51.9% (t -0.91)</span></div>
+<div class="row"><span class="k">القرار</span><span class="v">لا دخول — الترند اليومي هابط</span></div>
 </div>
 </div>
-<script>
-const AR = (n, d) => (n === null || n === undefined || !isFinite(n)) ? '—' : Number(n).toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-fetch('signals.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(render).catch(()=>{
-  document.getElementById('stamp').textContent = 'مفيش ملف أرقام لحد الآن';
-});
-function render(d){
-  const at = d.at ? new Date(d.at) : null;
-  document.getElementById('stamp').textContent = (d.universe?d.universe+' عملة في الكون · ':'') + (at?('آخر حساب '+at.toLocaleString('en-GB')):'');
-  const rows = (d.signals||[]).slice(0,40);
-  if(!rows.length) return;
-  const dirTxt = {up:'متوقع يطلع', dn:'متوقع ينزل', flat:'مفيش اتجاه'};
-  const body = rows.map(s=>`<div class="row">
-    <div><div class="t">${esc(s.t)}</div><div class="sym">${esc(s.hz||'')}</div></div>
-    <div class="num ${s.dir==='up'?'up':s.dir==='dn'?'dn':'flat'}">${dirTxt[s.dir]||esc(s.dir)}</div>
-    <div class="num">${AR(s.score,0)}<span class="sym">/100</span></div>
-    <div class="num">${AR(s.p, s.p<1?4:2)}</div>
-    <div class="note">${esc(s.why||'')}</div>
-  </div>`).join('');
-  document.getElementById('board').innerHTML = `<div class="row hd"><div>العملة</div><div>الاتجاه</div><div>الدرجة</div><div>السعر</div><div>ليه</div></div>${body}`;
-  if(d.evidence) document.getElementById('ev').textContent = d.evidence;
-}
-</script>
-</body>
-</html>
+<h2>سجل القواعد <span class="muted">كل ما اختُبر، بما فشل</span></h2>
+<div class="sum"><div><b>182</b>قاعدة اختُبرت</div><div><b>0</b>نجحت</div><div><b>175</b>فشلت</div><div><b>2</b>أثبتت العكس</div><div><b>5</b>غير قابلة للقياس</div></div>
+<details id="skeptic" open>
+<summary><b>المشكك</b> <span class="muted">6 قاعدة</span></summary>
+<p class="note">قاعدة ترفض الصفقة. 2.64 هو الحد لست قواعد.</p>
+<div class="tw"><table><thead><tr><th>القاعدة</th><th>قال لا على</th><th>الصفقات المرفوضة</th><th>الصفقات المقبولة</th><th>الفرق</th><th>t</th><th>الحالة</th></tr></thead><tbody>
+<tr><td>الفريم الأسبوعي هابط</td><td>60% (53)</td><td>7.8%</td><td>13.7%</td><td>-5.9%</td><td>-0.47</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>السعر تحت متوسط 200 يوم</td><td>56% (50)</td><td>5.7%</td><td>16.0%</td><td>-10.3%</td><td>-0.83</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>التقلب في أعلى 20% من السنة</td><td>15% (13)</td><td>-3.3%</td><td>12.5%</td><td>-15.8%</td><td>-2.34</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>يوم الدخول صعد 8% أو أكثر</td><td>7% (6)</td><td>0.5%</td><td>10.9%</td><td>-10.4%</td><td>-1.31</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>السعر أكثر من 30% تحت أعلى قمة سنوية</td><td>44% (39)</td><td>4.5%</td><td>14.6%</td><td>-10.1%</td><td>-0.98</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>السعر أكثر من 25% فوق متوسط 50 يوم</td><td>0% (0)</td><td>—</td><td>10.2%</td><td>—</td><td>—</td><td><span class="chip bad">فشلت</span></td></tr>
+</tbody></table></div></details><details id="pos" >
+<summary><b>المراكز</b> <span class="muted">8 قاعدة</span></summary>
+<p class="note">بيانات OKX بديلاً عن بينانس المحجوبة. 2.74 هو الحد لثمان اختبارات.</p>
+<div class="tw"><table><thead><tr><th>القاعدة</th><th>عدد الحالات</th><th>العائد 7 أيام</th><th>خط الأساس</th><th>الفرق</th><th>t</th><th>الحالة</th></tr></thead><tbody>
+<tr><td>تمويل > +0.01% كل 8 ساعات</td><td>0</td><td>حالات قليلة</td><td>—</td><td>—</td><td>—</td><td><span class="chip na">غير قابلة للقياس</span></td></tr><tr><td>تمويل < -0.01% كل 8 ساعات</td><td>0</td><td>حالات قليلة</td><td>—</td><td>—</td><td>—</td><td><span class="chip na">غير قابلة للقياس</span></td></tr><tr><td>نسبة لونج/شورت > 2.0</td><td>63</td><td>-3.80%</td><td>-0.92%</td><td>-2.88%</td><td>-2.34</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>نسبة لونج/شورت < 1.0</td><td>6</td><td>حالات قليلة</td><td>—</td><td>—</td><td>—</td><td><span class="chip na">غير قابلة للقياس</span></td></tr><tr><td>فائدة مفتوحة +10% في 7 أيام</td><td>11</td><td>-3.62%</td><td>-3.06%</td><td>-0.56%</td><td>-0.29</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فائدة مفتوحة -10% في 7 أيام</td><td>18</td><td>-3.68%</td><td>-7.04%</td><td>3.36%</td><td>2.68</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>شراء عدواني > 1.1</td><td>4</td><td>حالات قليلة</td><td>—</td><td>—</td><td>—</td><td><span class="chip na">غير قابلة للقياس</span></td></tr><tr><td>شراء عدواني < 0.9</td><td>1</td><td>حالات قليلة</td><td>—</td><td>—</td><td>—</td><td><span class="chip na">غير قابلة للقياس</span></td></tr>
+</tbody></table></div></details><details id="timing" open>
+<summary><b>التوقيت على BTC والسلة</b> <span class="muted">24 قاعدة</span></summary>
+<p class="note">24 تركيبة، الحد 3.40. العائد في نصفين خارج العينة.</p>
+<div class="tw"><table><thead><tr><th>القاعدة</th><th>الأصل</th><th>2023-24</th><th>احتفاظ 23-24</th><th>2025-26</th><th>احتفاظ 25-26</th><th>t الأضعف</th><th>الحالة</th></tr></thead><tbody>
+<tr><td>فوق متوسط 50</td><td>BTC</td><td>106.1%</td><td>137.6%</td><td>9.5%</td><td>-28.4%</td><td>-0.99</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 50، خروج 2% تحته</td><td>BTC</td><td>107.5%</td><td>137.6%</td><td>6.3%</td><td>-28.4%</td><td>-0.96</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 50، خروج 5% تحته</td><td>BTC</td><td>83.4%</td><td>137.6%</td><td>5.6%</td><td>-28.4%</td><td>-1.83</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 100</td><td>BTC</td><td>73.5%</td><td>137.6%</td><td>2.8%</td><td>-28.4%</td><td>-2.16</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 100، خروج 2% تحته</td><td>BTC</td><td>98.1%</td><td>137.6%</td><td>3.6%</td><td>-28.4%</td><td>-1.48</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 100، خروج 5% تحته</td><td>BTC</td><td>90.5%</td><td>137.6%</td><td>1.5%</td><td>-28.4%</td><td>-1.84</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 150</td><td>BTC</td><td>93.0%</td><td>137.6%</td><td>-6.8%</td><td>-28.4%</td><td>-1.54</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 150، خروج 2% تحته</td><td>BTC</td><td>91.4%</td><td>137.6%</td><td>-8.1%</td><td>-28.4%</td><td>-1.72</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 150، خروج 5% تحته</td><td>BTC</td><td>106.2%</td><td>137.6%</td><td>-15.0%</td><td>-28.4%</td><td>-1.25</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 200</td><td>BTC</td><td>87.7%</td><td>137.6%</td><td>-7.6%</td><td>-28.4%</td><td>-1.92</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 200، خروج 2% تحته</td><td>BTC</td><td>73.6%</td><td>137.6%</td><td>-2.1%</td><td>-28.4%</td><td>-2.60</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 200، خروج 5% تحته</td><td>BTC</td><td>82.6%</td><td>137.6%</td><td>-8.6%</td><td>-28.4%</td><td>-2.29</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 50</td><td>السلة</td><td>55.3%</td><td>57.6%</td><td>-33.0%</td><td>-68.1%</td><td>-0.38</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 50، خروج 2% تحته</td><td>السلة</td><td>28.4%</td><td>57.6%</td><td>-27.8%</td><td>-68.1%</td><td>-0.97</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 50، خروج 5% تحته</td><td>السلة</td><td>32.0%</td><td>57.6%</td><td>-31.4%</td><td>-68.1%</td><td>-0.90</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 100</td><td>السلة</td><td>54.5%</td><td>57.6%</td><td>-37.0%</td><td>-68.1%</td><td>-0.36</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 100، خروج 2% تحته</td><td>السلة</td><td>55.7%</td><td>57.6%</td><td>-38.0%</td><td>-68.1%</td><td>-0.33</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 100، خروج 5% تحته</td><td>السلة</td><td>63.6%</td><td>57.6%</td><td>-43.8%</td><td>-68.1%</td><td>-0.17</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 150</td><td>السلة</td><td>23.6%</td><td>57.6%</td><td>-32.1%</td><td>-68.1%</td><td>-1.05</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 150، خروج 2% تحته</td><td>السلة</td><td>27.2%</td><td>57.6%</td><td>-29.8%</td><td>-68.1%</td><td>-0.96</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 150، خروج 5% تحته</td><td>السلة</td><td>37.1%</td><td>57.6%</td><td>-32.5%</td><td>-68.1%</td><td>-0.72</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 200</td><td>السلة</td><td>38.9%</td><td>57.6%</td><td>-36.7%</td><td>-68.1%</td><td>-0.68</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 200، خروج 2% تحته</td><td>السلة</td><td>42.0%</td><td>57.6%</td><td>-44.1%</td><td>-68.1%</td><td>-0.61</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>فوق متوسط 200، خروج 5% تحته</td><td>السلة</td><td>37.7%</td><td>57.6%</td><td>-46.9%</td><td>-68.1%</td><td>-0.70</td><td><span class="chip bad">فشلت</span></td></tr>
+</tbody></table></div></details><details id="stops" >
+<summary><b>وقف الخسارة المتحرك</b> <span class="muted">7 قاعدة</span></summary>
+<p class="note">هل الوقف أفضل من الخروج بالمتوسط؟</p>
+<div class="tw"><table><thead><tr><th>الخروج</th><th>2023-24</th><th>2025-26</th><th>أقصى هبوط 2025-26</th><th>التبديلات/سنة</th><th>الحالة</th></tr></thead><tbody>
+<tr><td>خروج عند متوسط 200</td><td>38.9%</td><td>-36.7%</td><td>-65%</td><td>14.5</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>متوسط 200 + وقف 10%</td><td>27.6%</td><td>-34.6%</td><td>-63%</td><td>17.5</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>متوسط 200 + وقف 20%</td><td>51.6%</td><td>-36.9%</td><td>-65%</td><td>15.5</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>متوسط 200 + وقف 30%</td><td>30.1%</td><td>-36.7%</td><td>-65%</td><td>14.5</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>وقف 10% وحده (تهدئة 10 أيام)</td><td>35.2%</td><td>-28.9%</td><td>-58%</td><td>7.5</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>وقف 20% وحده (تهدئة 10 أيام)</td><td>24.4%</td><td>-45.9%</td><td>-75%</td><td>5.5</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>وقف 30% وحده (تهدئة 10 أيام)</td><td>10.8%</td><td>-34.7%</td><td>-63%</td><td>2.5</td><td><span class="chip bad">فشلت</span></td></tr>
+</tbody></table></div></details><details id="tf" >
+<summary><b>الفريمات الزمنية</b> <span class="muted">9 قاعدة</span></summary>
+<p class="note">هل توافق الفريمات أفضل من اليومي وحده؟</p>
+<div class="tw"><table><thead><tr><th>التركيبة</th><th>العائد 2023-26</th><th>الشارب</th><th>أقصى هبوط</th><th>الحالة</th></tr></thead><tbody>
+<tr><td>اليومي وحده (فوق متوسط 50)</td><td>50.3%</td><td>1.39</td><td>-26%</td><td><span class="chip base">خط الأساس</span></td></tr><tr><td>4 ساعات وحده</td><td>38.7%</td><td>1.16</td><td>-28%</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>الأسبوعي وحده</td><td>13.2%</td><td>0.52</td><td>-41%</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>اليومي + 4 ساعات</td><td>40.3%</td><td>1.21</td><td>-28%</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>اليومي + الأسبوعي</td><td>26.4%</td><td>0.92</td><td>-30%</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>4 ساعات + الأسبوعي</td><td>19.7%</td><td>0.76</td><td>-30%</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>الثلاثة متفقين</td><td>19.6%</td><td>0.76</td><td>-30%</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>أغلبية (2 من 3)</td><td>48.4%</td><td>1.34</td><td>-29%</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>اليومي + 4 ساعات(100) + أسبوعي(10)</td><td>10.0%</td><td>0.50</td><td>-36%</td><td><span class="chip bad">فشلت</span></td></tr>
+</tbody></table></div></details><details id="vol" >
+<summary><b>فلتر التقلب</b> <span class="muted">6 قاعدة</span></summary>
+<p class="note">هل تقليل الدخول حسب التقلب يضيف شيئاً؟</p>
+<div class="tw"><table><thead><tr><th>الفلتر</th><th>العائد 2023-26</th><th>الشارب</th><th>أقصى هبوط</th><th>الحالة</th></tr></thead><tbody>
+<tr><td>بدون فلتر</td><td>50.3%</td><td>1.39</td><td>-26%</td><td><span class="chip base">خط الأساس</span></td></tr><tr><td>دخول لو التقلب < 50%</td><td>24.4%</td><td>1.03</td><td>-18%</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>دخول لو التقلب < 70%</td><td>36.7%</td><td>1.27</td><td>-18%</td><td><span class="chip info">أفضل كالمر</span></td></tr><tr><td>دخول لو التقلب < 80%</td><td>35.6%</td><td>1.19</td><td>-25%</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>دخول لو التقلب > 50% (عكسي)</td><td>17.6%</td><td>0.81</td><td>-21%</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>دخول لو ATR أقل من الوسيط</td><td>47.6%</td><td>1.45</td><td>-25%</td><td><span class="chip bad">فشلت</span></td></tr>
+</tbody></table></div></details><details id="long" open>
+<summary><b>أسواق أخرى، 26 إلى 57 سنة</b> <span class="muted">14 قاعدة</span></summary>
+<p class="note">نفس القاعدة على تاريخ أطول بكثير.</p>
+<div class="tw"><table><thead><tr><th>السلسلة</th><th>سنوات</th><th>القاعدة</th><th>عائد القاعدة</th><th>عائد الاحتفاظ</th><th>الفرق</th><th>t</th><th>الحالة</th></tr></thead><tbody>
+<tr><td>ستاندرد آند بورز</td><td>57</td><td>MA50</td><td>3.7%</td><td>8.0%</td><td>-4.9%</td><td>-2.93</td><td><span class="chip inv">أثبتت العكس</span></td></tr><tr><td>ستاندرد آند بورز</td><td>57</td><td>MA200</td><td>6.1%</td><td>8.0%</td><td>-2.6%</td><td>-1.60</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>الذهب</td><td>26</td><td>MA50</td><td>2.5%</td><td>10.2%</td><td>-8.0%</td><td>-3.40</td><td><span class="chip inv">أثبتت العكس</span></td></tr><tr><td>الذهب</td><td>26</td><td>MA200</td><td>6.8%</td><td>10.2%</td><td>-3.6%</td><td>-1.76</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>النفط</td><td>26</td><td>MA50</td><td>1.7%</td><td>3.4%</td><td>7.2%</td><td>0.44</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>النفط</td><td>26</td><td>MA200</td><td>0.3%</td><td>3.4%</td><td>5.7%</td><td>0.35</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>مؤشر الدولار</td><td>56</td><td>MA50</td><td>0.6%</td><td>-0.2%</td><td>0.7%</td><td>0.91</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>مؤشر الدولار</td><td>56</td><td>MA200</td><td>0.8%</td><td>-0.2%</td><td>0.8%</td><td>1.13</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>سندات 30 سنة</td><td>26</td><td>MA50</td><td>-1.9%</td><td>0.2%</td><td>-2.5%</td><td>-1.75</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>سندات 30 سنة</td><td>26</td><td>MA200</td><td>-1.3%</td><td>0.2%</td><td>-1.8%</td><td>-1.32</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>نفط غرب تكساس</td><td>41</td><td>MA50</td><td>1.6%</td><td>2.9%</td><td>2.0%</td><td>0.17</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>نفط غرب تكساس</td><td>41</td><td>MA200</td><td>1.6%</td><td>2.9%</td><td>2.1%</td><td>0.18</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>سندات 30 سنة (تقريبي)</td><td>50</td><td>MA50</td><td>3.5%</td><td>5.8%</td><td>-2.8%</td><td>-1.84</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>سندات 30 سنة (تقريبي)</td><td>50</td><td>MA200</td><td>4.0%</td><td>5.8%</td><td>-2.3%</td><td>-1.45</td><td><span class="chip bad">فشلت</span></td></tr>
+</tbody></table></div></details><details id="mom" >
+<summary><b>الزخم المقطعي في الأسواق الأخرى</b> <span class="muted">4 قاعدة</span></summary>
+<p class="note">127 شهر، 41 سلسلة.</p>
+<div class="tw"><table><thead><tr><th>الفترة</th><th>الأشهر</th><th>الزائد الشهري</th><th>t</th><th>الحالة</th></tr></thead><tbody>
+<tr><td>الإجمالي</td><td>127</td><td>-0.00%</td><td>-0.02</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>2000s</td><td>33</td><td>0.32%</td><td>0.56</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>2010s</td><td>56</td><td>-0.31%</td><td>-1.09</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>2020s</td><td>38</td><td>0.16%</td><td>0.47</td><td><span class="chip bad">فشلت</span></td></tr>
+</tbody></table></div></details><details id="xs" >
+<summary><b>المقطع العرضي في الكريبتو</b> <span class="muted">104 قاعدة</span></summary>
+<p class="note">104 اختباراً، الحد 3.50.</p>
+<div class="tw"><table><thead><tr><th>الميزة</th><th>الأفق</th><th>2023-24</th><th>2025-26</th><th>t</th><th>الحالة</th></tr></thead><tbody>
+<tr><td>بعد عن أعلى سنة</td><td>1d</td><td>-0.8%</td><td>-0.8%</td><td>-19.13</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>بعد عن أعلى سنة</td><td>3d</td><td>-0.9%</td><td>-0.7%</td><td>-8.47</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>بعد عن أعلى سنة</td><td>7d</td><td>-1.0%</td><td>-0.7%</td><td>-4.68</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>بعد عن أعلى سنة</td><td>14d</td><td>-1.1%</td><td>-0.4%</td><td>-2.57</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>hi252d (مرتبة)</td><td>1d</td><td>-0.8%</td><td>-0.8%</td><td>-19.03</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>hi252d (مرتبة)</td><td>3d</td><td>-0.8%</td><td>-0.7%</td><td>-8.47</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>hi252d (مرتبة)</td><td>7d</td><td>-1.0%</td><td>-0.7%</td><td>-4.80</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>hi252d (مرتبة)</td><td>14d</td><td>-1.1%</td><td>-0.4%</td><td>-2.64</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>بعد عن متوسط 200</td><td>1d</td><td>-0.9%</td><td>-0.9%</td><td>-18.39</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>بعد عن متوسط 200</td><td>3d</td><td>-1.0%</td><td>-1.0%</td><td>-9.16</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>بعد عن متوسط 200</td><td>7d</td><td>-1.2%</td><td>-1.3%</td><td>-5.01</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>بعد عن متوسط 200</td><td>14d</td><td>-1.4%</td><td>-1.6%</td><td>-3.08</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>ma200d (مرتبة)</td><td>1d</td><td>-0.9%</td><td>-0.9%</td><td>-18.39</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>ma200d (مرتبة)</td><td>3d</td><td>-1.0%</td><td>-1.0%</td><td>-9.16</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>ma200d (مرتبة)</td><td>7d</td><td>-1.2%</td><td>-1.3%</td><td>-5.01</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>ma200d (مرتبة)</td><td>14d</td><td>-1.4%</td><td>-1.6%</td><td>-3.08</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>بعد عن متوسط 20</td><td>1d</td><td>-0.9%</td><td>-0.9%</td><td>-17.87</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>بعد عن متوسط 20</td><td>3d</td><td>-1.0%</td><td>-1.1%</td><td>-9.20</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>بعد عن متوسط 20</td><td>7d</td><td>-1.2%</td><td>-1.3%</td><td>-5.87</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>بعد عن متوسط 20</td><td>14d</td><td>-1.4%</td><td>-1.5%</td><td>-4.83</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>ma20d (مرتبة)</td><td>1d</td><td>-0.9%</td><td>-0.9%</td><td>-17.87</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>ma20d (مرتبة)</td><td>3d</td><td>-1.0%</td><td>-1.1%</td><td>-9.20</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>ma20d (مرتبة)</td><td>7d</td><td>-1.2%</td><td>-1.3%</td><td>-5.87</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>ma20d (مرتبة)</td><td>14d</td><td>-1.4%</td><td>-1.5%</td><td>-4.83</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>بعد عن متوسط 50</td><td>1d</td><td>-0.9%</td><td>-0.9%</td><td>-17.98</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>بعد عن متوسط 50</td><td>3d</td><td>-1.0%</td><td>-1.1%</td><td>-9.63</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>بعد عن متوسط 50</td><td>7d</td><td>-1.2%</td><td>-1.4%</td><td>-5.97</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>بعد عن متوسط 50</td><td>14d</td><td>-1.5%</td><td>-1.6%</td><td>-4.44</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>ma50d (مرتبة)</td><td>1d</td><td>-0.9%</td><td>-0.9%</td><td>-17.98</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>ma50d (مرتبة)</td><td>3d</td><td>-1.0%</td><td>-1.1%</td><td>-9.63</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>ma50d (مرتبة)</td><td>7d</td><td>-1.2%</td><td>-1.4%</td><td>-5.97</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>ma50d (مرتبة)</td><td>14d</td><td>-1.5%</td><td>-1.6%</td><td>-4.44</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد يوم</td><td>1d</td><td>-1.0%</td><td>-0.9%</td><td>-22.60</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد يوم</td><td>3d</td><td>-1.1%</td><td>-1.1%</td><td>-14.83</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد يوم</td><td>7d</td><td>-1.1%</td><td>-1.2%</td><td>-8.63</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد يوم</td><td>14d</td><td>-1.2%</td><td>-1.3%</td><td>-7.39</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r1 (مرتبة)</td><td>1d</td><td>-1.0%</td><td>-0.9%</td><td>-22.60</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r1 (مرتبة)</td><td>3d</td><td>-1.1%</td><td>-1.1%</td><td>-14.83</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r1 (مرتبة)</td><td>7d</td><td>-1.1%</td><td>-1.2%</td><td>-8.63</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r1 (مرتبة)</td><td>14d</td><td>-1.2%</td><td>-1.3%</td><td>-7.38</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 14 يوم</td><td>1d</td><td>-0.9%</td><td>-0.9%</td><td>-17.69</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 14 يوم</td><td>3d</td><td>-0.9%</td><td>-1.0%</td><td>-8.94</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 14 يوم</td><td>7d</td><td>-1.2%</td><td>-1.3%</td><td>-5.93</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 14 يوم</td><td>14d</td><td>-1.3%</td><td>-1.5%</td><td>-4.44</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r14 (مرتبة)</td><td>1d</td><td>-0.9%</td><td>-0.9%</td><td>-17.69</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r14 (مرتبة)</td><td>3d</td><td>-0.9%</td><td>-1.0%</td><td>-8.94</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r14 (مرتبة)</td><td>7d</td><td>-1.2%</td><td>-1.3%</td><td>-5.93</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r14 (مرتبة)</td><td>14d</td><td>-1.3%</td><td>-1.5%</td><td>-4.44</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 3 أيام</td><td>1d</td><td>-0.9%</td><td>-0.9%</td><td>-19.86</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 3 أيام</td><td>3d</td><td>-1.0%</td><td>-1.0%</td><td>-10.45</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 3 أيام</td><td>7d</td><td>-1.1%</td><td>-1.3%</td><td>-6.73</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 3 أيام</td><td>14d</td><td>-1.2%</td><td>-1.4%</td><td>-5.54</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r3 (مرتبة)</td><td>1d</td><td>-0.9%</td><td>-0.9%</td><td>-19.86</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r3 (مرتبة)</td><td>3d</td><td>-1.0%</td><td>-1.0%</td><td>-10.45</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r3 (مرتبة)</td><td>7d</td><td>-1.1%</td><td>-1.3%</td><td>-6.73</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r3 (مرتبة)</td><td>14d</td><td>-1.2%</td><td>-1.4%</td><td>-5.54</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 30 يوم</td><td>1d</td><td>-0.9%</td><td>-0.9%</td><td>-17.69</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 30 يوم</td><td>3d</td><td>-0.9%</td><td>-1.0%</td><td>-9.04</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 30 يوم</td><td>7d</td><td>-1.1%</td><td>-1.3%</td><td>-5.03</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 30 يوم</td><td>14d</td><td>-1.5%</td><td>-1.6%</td><td>-3.94</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r30 (مرتبة)</td><td>1d</td><td>-0.9%</td><td>-0.9%</td><td>-17.69</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r30 (مرتبة)</td><td>3d</td><td>-0.9%</td><td>-1.0%</td><td>-9.04</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r30 (مرتبة)</td><td>7d</td><td>-1.1%</td><td>-1.3%</td><td>-5.03</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r30 (مرتبة)</td><td>14d</td><td>-1.5%</td><td>-1.6%</td><td>-3.94</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 7 أيام</td><td>1d</td><td>-0.8%</td><td>-0.9%</td><td>-16.91</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 7 أيام</td><td>3d</td><td>-0.9%</td><td>-1.1%</td><td>-8.50</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 7 أيام</td><td>7d</td><td>-1.1%</td><td>-1.4%</td><td>-6.31</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 7 أيام</td><td>14d</td><td>-1.1%</td><td>-1.5%</td><td>-4.65</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r7 (مرتبة)</td><td>1d</td><td>-0.8%</td><td>-0.9%</td><td>-16.91</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r7 (مرتبة)</td><td>3d</td><td>-0.9%</td><td>-1.1%</td><td>-8.50</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r7 (مرتبة)</td><td>7d</td><td>-1.1%</td><td>-1.4%</td><td>-6.31</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r7 (مرتبة)</td><td>14d</td><td>-1.1%</td><td>-1.5%</td><td>-4.65</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 90 يوم</td><td>1d</td><td>-0.9%</td><td>-0.9%</td><td>-18.77</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 90 يوم</td><td>3d</td><td>-1.0%</td><td>-1.1%</td><td>-9.22</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 90 يوم</td><td>7d</td><td>-1.3%</td><td>-1.4%</td><td>-5.34</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>عائد 90 يوم</td><td>14d</td><td>-1.8%</td><td>-1.9%</td><td>-3.86</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r90 (مرتبة)</td><td>1d</td><td>-0.9%</td><td>-0.9%</td><td>-18.77</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r90 (مرتبة)</td><td>3d</td><td>-1.0%</td><td>-1.1%</td><td>-9.22</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r90 (مرتبة)</td><td>7d</td><td>-1.3%</td><td>-1.4%</td><td>-5.34</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>r90 (مرتبة)</td><td>14d</td><td>-1.8%</td><td>-1.9%</td><td>-3.86</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>RSI 14</td><td>1d</td><td>-0.9%</td><td>-0.9%</td><td>-19.43</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>RSI 14</td><td>3d</td><td>-0.9%</td><td>-0.9%</td><td>-8.72</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>RSI 14</td><td>7d</td><td>-1.1%</td><td>-1.1%</td><td>-5.52</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>RSI 14</td><td>14d</td><td>-1.4%</td><td>-1.2%</td><td>-5.01</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>rsi14 (مرتبة)</td><td>1d</td><td>-0.9%</td><td>-0.9%</td><td>-19.43</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>rsi14 (مرتبة)</td><td>3d</td><td>-0.9%</td><td>-0.9%</td><td>-8.72</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>rsi14 (مرتبة)</td><td>7d</td><td>-1.1%</td><td>-1.1%</td><td>-5.52</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>rsi14 (مرتبة)</td><td>14d</td><td>-1.4%</td><td>-1.2%</td><td>-5.01</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>تقلب 20 يوم</td><td>1d</td><td>-0.8%</td><td>-1.0%</td><td>-17.65</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>تقلب 20 يوم</td><td>3d</td><td>-0.7%</td><td>-1.4%</td><td>-10.12</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>تقلب 20 يوم</td><td>7d</td><td>-0.7%</td><td>-2.1%</td><td>-8.50</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>تقلب 20 يوم</td><td>14d</td><td>-0.7%</td><td>-2.9%</td><td>-7.47</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>vol20 (مرتبة)</td><td>1d</td><td>-0.8%</td><td>-1.0%</td><td>-17.65</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>vol20 (مرتبة)</td><td>3d</td><td>-0.7%</td><td>-1.4%</td><td>-10.12</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>vol20 (مرتبة)</td><td>7d</td><td>-0.7%</td><td>-2.1%</td><td>-8.50</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>vol20 (مرتبة)</td><td>14d</td><td>-0.7%</td><td>-2.9%</td><td>-7.47</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>حجم/متوسطه</td><td>1d</td><td>-0.9%</td><td>-0.9%</td><td>-21.21</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>حجم/متوسطه</td><td>3d</td><td>-0.9%</td><td>-1.1%</td><td>-10.45</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>حجم/متوسطه</td><td>7d</td><td>-1.0%</td><td>-1.4%</td><td>-9.37</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>حجم/متوسطه</td><td>14d</td><td>-1.0%</td><td>-1.8%</td><td>-8.28</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>volr (مرتبة)</td><td>1d</td><td>-0.9%</td><td>-0.9%</td><td>-21.21</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>volr (مرتبة)</td><td>3d</td><td>-0.9%</td><td>-1.1%</td><td>-10.45</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>volr (مرتبة)</td><td>7d</td><td>-1.0%</td><td>-1.4%</td><td>-9.37</td><td><span class="chip bad">فشلت</span></td></tr><tr><td>volr (مرتبة)</td><td>14d</td><td>-1.0%</td><td>-1.8%</td><td>-8.28</td><td><span class="chip bad">فشلت</span></td></tr>
+</tbody></table></div></details>
+<p class="note" style="margin-top:24px">المراكز: بيانات OKX بديلاً عن بينانس المحجوبة من هذا الموقع، 2026-09-22 إلى 2026-12-30، 298 سجل تمويل. التصفيات غير متاحة علناً. اليوم: تمويل 0.0039% لكل 8 ساعات · نسبة لونج/شورت 1.91 · فائدة مفتوحة -5.5% خلال 7 أيام.</p>
+</div></body></html>
