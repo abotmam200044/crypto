@@ -4,3 +4,15 @@
 {"date":"2026-12-29","symbol":"ZECUSDT","price":865.8,"decision":"لا دخول","position":"cash","reason_code":"veto:weekly_disagrees+deep_drawdown","reason":"اعتراض: weekly_disagrees, deep_drawdown","source":"live"}
 {"date":"2026-12-29","symbol":"XRPUSDT","price":0.7503,"decision":"لا دخول","position":"cash","reason_code":"trend_down","reason":"الترند اليومي هابط","source":"live"}
 {"date":"2026-12-29","symbol":"BNBUSDT","price":457,"decision":"لا دخول","position":"cash","reason_code":"trend_down","reason":"الترند اليومي هابط","source":"live"}
+{"date":"2026-12-30","symbol":"BTCUSDT","price":49999.98,"decision":"لا دخول","position":"cash","reason_code":"trend_down","reason":"الترند اليومي هابط","source":"live"}
+{"date":"2026-12-30","symbol":"ETHUSDT","price":1596.18,"decision":"لا دخول","position":"cash","reason_code":"trend_down","reason":"الترند اليومي هابط","source":"live"}
+{"date":"2026-12-30","symbol":"SOLUSDT","price":60.4,"decision":"لا دخول","position":"cash","reason_code":"trend_down","reason":"الترند اليومي هابط","source":"live"}
+{"date":"2026-12-30","symbol":"ZECUSDT","price":974.2,"decision":"لا دخول","position":"cash","reason_code":"veto:weekly_disagrees+vol_high+chasing+deep_drawdown","reason":"اعتراض: weekly_disagrees, vol_high, chasing, deep_drawdown","source":"live"}
+{"date":"2026-12-30","symbol":"XRPUSDT","price":0.7571,"decision":"لا دخول","position":"cash","reason_code":"trend_down","reason":"الترند اليومي هابط","source":"live"}
+{"date":"2026-12-30","symbol":"BNBUSDT","price":463.7,"decision":"لا دخول","position":"cash","reason_code":"trend_down","reason":"الترند اليومي هابط","source":"live"}
+{"date":"2026-12-31","symbol":"BTCUSDT","price":49382.95,"decision":"لا دخول","position":"cash","reason_code":"trend_down","reason":"الترند اليومي هابط","source":"live"}
+{"date":"2026-12-31","symbol":"ETHUSDT","price":1599.62,"decision":"لا دخول","position":"cash","reason_code":"veto:weekly_disagrees+below_200+deep_drawdown","reason":"اعتراض: weekly_disagrees, below_200, deep_drawdown","source":"live"}
+{"date":"2026-12-31","symbol":"SOLUSDT","price":59.81,"decision":"لا دخول","position":"cash","reason_code":"trend_down","reason":"الترند اليومي هابط","source":"live"}
+{"date":"2026-12-31","symbol":"ZECUSDT","price":1012,"decision":"لا دخول","position":"cash","reason_code":"veto:weekly_disagrees+vol_high+deep_drawdown+extended","reason":"اعتراض: weekly_disagrees, vol_high, deep_drawdown, extended","source":"live"}
+{"date":"2026-12-31","symbol":"XRPUSDT","price":0.7398,"decision":"لا دخول","position":"cash","reason_code":"trend_down","reason":"الترند اليومي هابط","source":"live"}
+{"date":"2026-12-31","symbol":"BNBUSDT","price":463.6,"decision":"لا دخول","position":"cash","reason_code":"trend_down","reason":"الترند اليومي هابط","source":"live"}
